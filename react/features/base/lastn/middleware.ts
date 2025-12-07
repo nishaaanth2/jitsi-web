@@ -2,7 +2,7 @@ import { debounce } from 'lodash-es';
 
 import { IStore } from '../../app/types';
 import { SET_FILMSTRIP_ENABLED } from '../../filmstrip/actionTypes';
-import { APP_STATE_CHANGED } from '../../mobile/background/actionTypes';
+// APP_STATE_CHANGED removed - mobile only feature
 import {
     SET_CAR_MODE,
     VIRTUAL_SCREENSHARE_REMOTE_PARTICIPANTS_UPDATED
@@ -33,7 +33,8 @@ const _updateLastN = debounce(({ dispatch, getState }: IStore) => {
     }
 
     const { enabled: audioOnly } = state['features/base/audio-only'];
-    const { appState } = state['features/mobile/background'] || {};
+    // appState removed - mobile only feature
+    const appState = undefined;
     const { enabled: filmStripEnabled } = state['features/filmstrip'];
     const config = state['features/base/config'];
     const { carMode } = state['features/video-layout'];
@@ -78,7 +79,6 @@ MiddlewareRegistry.register(store => next => action => {
     const result = next(action);
 
     switch (action.type) {
-    case APP_STATE_CHANGED:
     case CONFERENCE_JOINED:
     case SET_AUDIO_ONLY:
     case SET_CAR_MODE:

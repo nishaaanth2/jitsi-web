@@ -3,7 +3,7 @@ import { SET_CONFIG } from '../base/config/actionTypes';
 import { ADD_KNOWN_DOMAINS } from '../base/known-domains/actionTypes';
 import MiddlewareRegistry from '../base/redux/MiddlewareRegistry';
 import { equals } from '../base/redux/functions';
-import { APP_STATE_CHANGED } from '../mobile/background/actionTypes';
+// APP_STATE_CHANGED removed - mobile only feature
 
 import { REFRESH_CALENDAR } from './actionTypes';
 import { setCalendarAuthorization } from './actions';
@@ -26,14 +26,6 @@ MiddlewareRegistry.register(store => next => action => {
 
         equals(oldValue, newValue)
             || _fetchCalendarEntries(store, false, false);
-
-        return result;
-    }
-
-    case APP_STATE_CHANGED: {
-        const result = next(action);
-
-        _maybeClearAccessStatus(store, action);
 
         return result;
     }

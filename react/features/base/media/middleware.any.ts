@@ -10,7 +10,7 @@ import { sendAnalytics } from '../../analytics/functions';
 import { IStore } from '../../app/types';
 import { MEDIA_TYPE as AVM_MEDIA_TYPE } from '../../av-moderation/constants';
 import { isForceMuted } from '../../av-moderation/functions';
-import { APP_STATE_CHANGED } from '../../mobile/background/actionTypes';
+// APP_STATE_CHANGED removed - mobile only feature
 import { showWarningNotification } from '../../notifications/actions';
 import { NOTIFICATION_TIMEOUT_TYPE } from '../../notifications/constants';
 import { isScreenMediaShared } from '../../screen-share/functions';
@@ -66,9 +66,6 @@ import {
  */
 MiddlewareRegistry.register(store => next => action => {
     switch (action.type) {
-    case APP_STATE_CHANGED:
-        return _appStateChanged(store, next, action);
-
     case PARTICIPANT_MUTED_US: {
         const { dispatch } = store;
         const { track } = action;
